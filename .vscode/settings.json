@@ -1,12 +1,16 @@
 {
   "editor.quickSuggestions": {
-    "other": false,
+    "other": true,
     "comments": false,
     "strings": false
   },
-  "editor.suggestOnTriggerCharacters": false,
+  "editor.suggestOnTriggerCharacters": true,
   "editor.inlineSuggest.enabled": false,
   "editor.tabCompletion": "off",
   "editor.wordBasedSuggestions": "off",
-  "editor.parameterHints.enabled": false
+  "editor.parameterHints.enabled": false,
+  "editor.autoClosingBrackets": "always",
+  "editor.snippetSuggestions": "none",
+  "javascript.suggest.autoImports": false,
+  "javascript.suggest.completeFunctionCalls": false
 }
