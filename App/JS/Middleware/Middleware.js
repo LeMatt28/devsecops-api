@@ -19,7 +19,7 @@ function authentificationMiddleware(req, res, next) {
   }
 }
 
-// Middleware admin : à placer APRÈS authentificationMiddleware
+// Middleware admin 
 function tpasadminturentrepas(req, res, next) {
   if (req.user.role !== "admin") {
     return res.status(403).json({ error: "Accès interdit"});
