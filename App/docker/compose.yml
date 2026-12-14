@@ -12,7 +12,7 @@ services:
   api:  
     build:
       context: ..
-      dockerfile: Docker/dockerfile
+      dockerfile: docker/dockerfile
 
     environment:
       DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/devsecops

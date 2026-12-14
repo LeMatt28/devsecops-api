@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { authentificationMiddleware, tpasadminturentrepas } = require('../../Middleware/Middleware');
+const { authentificationMiddleware, tpasadminturentrepas } = require('../../middleware/Middleware');
 
 router.get("/admin", authentificationMiddleware, tpasadminturentrepas, function (req, res) {
     res.json({ message: "bienvenue"})

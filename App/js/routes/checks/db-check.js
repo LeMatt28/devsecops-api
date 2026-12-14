@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const pool = require('../../Db/db');
+const pool = require('../../db/db');
 
 
 

@@ -39,7 +39,7 @@ flowchart LR
     ADM -.->|"oui : next()"| ADMR["route /admin"]
 
     %% ---------- base et secrets ----------
-    POOL["Db/db.js<br/>Pool de connexions"] --> PG[("PostgreSQL<br/>table users :<br/>id, email, password_hash, role")]
+    POOL["db/db.js<br/>Pool de connexions"] --> PG[("PostgreSQL<br/>table users :<br/>id, email, password_hash, role")]
     ENV[".env"] -.->|"DATABASE_URL"| POOL
     ENV -.->|"JWT_SECRET : signer"| LG
     ENV -.->|"JWT_SECRET : vérifier"| AUTH

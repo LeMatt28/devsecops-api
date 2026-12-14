@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { authentificationMiddleware } = require('../../Middleware/Middleware');
+const { authentificationMiddleware } = require('../../middleware/Middleware');
 
 
 // route profile avec middleware avant 
