@@ -1,17 +1,15 @@
-# devsecops-api
+# devsecops-api : API sécurisée de bout en bout
 
-API Express qui sert de terrain d'entraînement pour construire une chaîne DevSecOps complète, du commit au déploiement.
+Je construis une API et toute la chaîne qui la protège, du code jusqu'au cloud.
 
-**État : en cours.** Aujourd'hui l'API expose une route `GET /health` sur le port 3000.
+| Étape | Contenu | État |
+|---|---|---|
+| **Application** | Node/Express, PostgreSQL, mots de passe hachés (bcrypt), authentification JWT, rôles | ✅ En place |
+| **Conteneurs** | Docker (utilisateur non root) et Docker Compose | ✅ En place |
+| **CI** | Tests automatiques des accès avec GitHub Actions | ✅ En place |
+| **Analyse de sécurité** | Secrets, code, dépendances et images : gitleaks, Semgrep, Trivy | 🔜 À venir |
+| **Cloud** | Infrastructure AWS décrite en Terraform, contrôlée par Checkov | 🔜 À venir |
 
-## Lancer le projet
+`Node.js` `PostgreSQL` `Docker` `GitHub Actions` `AWS` `Terraform`
 
-```bash
-npm install
-node index.js
-curl http://localhost:3000/health
-```
-
-## Pile technique
-
-Node.js · Express
+Le développement se fait sur la branche [`dev`](../../tree/dev).
