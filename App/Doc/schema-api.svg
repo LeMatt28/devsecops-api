@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1100" width="1680" height="1100" font-family="Segoe UI, Arial, sans-serif">
+  <style>
+    .t { font-size: 14px; fill: #1a1a1a; }
+    .b { font-size: 16px; font-weight: 700; fill: #111; }
+    .ok { font-size: 14px; fill: #1b7a34; font-weight: 600; }
+    .ko { font-size: 14px; fill: #c62828; font-weight: 600; }
+    .g { font-size: 12.5px; fill: #666; }
+    .lab { font-size: 13px; fill: #333; font-weight: 600; text-anchor: middle; }
+    .box { fill: #f3f4f6; stroke: #6b7280; stroke-width: 2; }
+    .mw { fill: #ffe9b3; stroke: #ef6c00; stroke-width: 2.5; }
+    .db { fill: #d6e8ff; stroke: #1565c0; stroke-width: 2.5; }
+    .cl { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 2.5; }
+    .todo { stroke-dasharray: 8 6; }
+    .ar { stroke: #374151; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+    .ard { stroke: #9ca3af; stroke-width: 2.5; fill: none; stroke-dasharray: 8 6; marker-end: url(#ag); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#374151"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9ca3af"/></marker>
+  </defs>
+
+  <rect width="1680" height="1100" fill="#ffffff"/>
+  <text x="30" y="36" style="font-size:24px;font-weight:700;fill:#111">Schéma de l'API : qui parle à qui</text>
+
+  <!-- CLIENT -->
+  <rect class="cl" x="20" y="470" width="120" height="80" rx="10"/>
+  <text class="b" x="80" y="505" text-anchor="middle">CLIENT</text>
+  <text class="t" x="80" y="527" text-anchor="middle">curl / navigateur</text>
+  <path class="ar" d="M140 510 L200 510"/>
+
+  <!-- INDEX -->
+  <rect class="box" x="200" y="60" width="240" height="900" rx="10"/>
+  <text class="b" x="320" y="92" text-anchor="middle">index.js</text>
+  <text class="t" x="215" y="124">Express crée req et res</text>
+  <text class="t" x="215" y="154">express.json()</text>
+  <text class="g" x="215" y="173">transforme le JSON reçu</text>
+  <text class="g" x="215" y="190">en req.body</text>
+  <text class="t" x="215" y="222">app.use( routes )</text>
+  <text class="g" x="215" y="241">regarde l'adresse demandée</text>
+  <text class="g" x="215" y="258">et envoie vers la bonne route</text>
+  <text class="g" x="215" y="940">req et res passent ensuite</text>
+  <text class="g" x="215" y="956">de fichier en fichier</text>
+
+  <!-- health -->
+  <path class="ar" d="M440 110 L640 110"/>
+  <text class="lab" x="540" y="102">GET /health</text>
+  <rect class="box" x="640" y="60" width="320" height="100" rx="10"/>
+  <text class="b" x="654" y="88">routes/checks/api-check.js</text>
+  <text class="t" x="654" y="112">renvoie un simple message</text>
+  <text class="ok" x="654" y="140">→ res : Hello, World!</text>
+
+  <!-- profile : middleware -->
+  <path class="ar" d="M440 245 L640 245"/>
+  <text class="lab" x="540" y="237">GET /profile</text>
+  <path class="ard" d="M440 330 L640 330"/>
+  <text class="lab" x="540" y="322">GET /admin (à faire)</text>
+  <rect class="mw" x="640" y="190" width="320" height="170" rx="10"/>
+  <text class="b" x="654" y="216">MIDDLEWARE : Middleware.js</text>
+  <text class="t" x="654" y="240">authentificationMiddleware</text>
+  <text class="t" x="654" y="265">1. lit req.headers.authorization</text>
+  <text class="t" x="654" y="287">2. jwt.verify( jeton, JWT_SECRET )</text>
+  <text class="t" x="654" y="309">3. req.user = { id, role }</text>
+  <text class="ko" x="654" y="342">jeton absent ou faux → res 401</text>
+
+  <path class="ar" d="M960 275 L1090 275"/>
+  <text class="lab" x="1025" y="259">next()</text>
+  <text class="g" x="1025" y="296" text-anchor="middle">+ req.user</text>
+  <rect class="box" x="1090" y="225" width="240" height="100" rx="10"/>
+  <text class="b" x="1104" y="253">routes/profile/profile.js</text>
+  <text class="t" x="1104" y="277">lit req.user</text>
+  <text class="ok" x="1104" y="305">→ res : message + user</text>
+
+  <!-- admin (à faire) -->
+  <path class="ard" d="M800 360 L800 390"/>
+  <text class="g" x="812" y="380">next()</text>
+  <rect class="mw todo" x="640" y="390" width="320" height="110" rx="10"/>
+  <text class="b" x="654" y="416">MIDDLEWARE : adminOnly (à faire)</text>
+  <text class="t" x="654" y="440">req.user.role est admin ?</text>
+  <text class="ko" x="654" y="475">non → res 403 : Accès interdit</text>
+  <path class="ard" d="M960 445 L1090 445"/>
+  <text class="lab" x="1025" y="437">oui : next()</text>
+  <rect class="box todo" x="1090" y="395" width="240" height="100" rx="10"/>
+  <text class="b" x="1104" y="428">route /admin</text>
+  <text class="t" x="1104" y="452">(à faire)</text>
+
+  <!-- db-check -->
+  <path class="ar" d="M440 590 L640 590"/>
+  <text class="lab" x="540" y="582">GET /db-check</text>
+  <rect class="box" x="640" y="540" width="320" height="100" rx="10"/>
+  <text class="b" x="654" y="568">routes/checks/db-check.js</text>
+  <text class="t" x="654" y="592">demande l'heure à la base</text>
+  <text class="ok" x="654" y="620">→ res : heure de la base</text>
+
+  <!-- register -->
+  <path class="ar" d="M440 725 L640 725"/>
+  <text class="lab" x="540" y="717">POST /register</text>
+  <text class="g" x="540" y="745" text-anchor="middle">req.body = email + password</text>
+  <rect class="box" x="640" y="670" width="320" height="110" rx="10"/>
+  <text class="b" x="654" y="698">routes/register/register.js</text>
+  <text class="t" x="654" y="722">bcrypt.hash( password )</text>
+  <text class="g" x="654" y="741">on ne stocke jamais le mot de passe</text>
+  <text class="ok" x="654" y="768">→ res : User registered</text>
+
+  <!-- login -->
+  <path class="ar" d="M440 885 L640 885"/>
+  <text class="lab" x="540" y="877">POST /login</text>
+  <text class="g" x="540" y="905" text-anchor="middle">req.body = email + password</text>
+  <rect class="box" x="640" y="810" width="320" height="150" rx="10"/>
+  <text class="b" x="654" y="838">routes/login/login.js</text>
+  <text class="t" x="654" y="862">bcrypt.compare( password, hash )</text>
+  <text class="t" x="654" y="884">jwt.sign( { id, role }, JWT_SECRET )</text>
+  <text class="ok" x="654" y="912">→ res : token JWT (valable 1h)</text>
+  <text class="ko" x="654" y="940">sinon → res 401 : Identifiants invalides</text>
+
+  <!-- Pool + PostgreSQL -->
+  <path class="ar" d="M960 590 L1090 590"/>
+  <text class="lab" x="1025" y="582">SELECT NOW()</text>
+  <path class="ar" d="M960 725 L1090 725"/>
+  <text class="lab" x="1025" y="717">INSERT email + hash</text>
+  <path class="ar" d="M960 885 L1090 885"/>
+  <text class="lab" x="1025" y="877">SELECT WHERE email</text>
+  <rect class="db" x="1090" y="540" width="240" height="420" rx="10"/>
+  <text class="b" x="1104" y="568">Db/db.js</text>
+  <text class="t" x="1104" y="592">Pool de connexions</text>
+  <text class="g" x="1104" y="611">lit DATABASE_URL dans .env</text>
+  <text class="g" x="1104" y="935">partagé par toutes les routes</text>
+  <path class="ar" d="M1330 750 L1420 750" style="marker-start:url(#a)"/>
+  <text class="lab" x="1375" y="742">SQL</text>
+  <rect class="db" x="1420" y="680" width="200" height="140" rx="10"/>
+  <text class="b" x="1434" y="708">PostgreSQL</text>
+  <text class="t" x="1434" y="731">dans Docker (pg)</text>
+  <text class="t" x="1434" y="758">table users :</text>
+  <text class="g" x="1434" y="777">id, email,</text>
+  <text class="g" x="1434" y="794">password_hash, role</text>
+
+  <!-- secrets -->
+  <rect class="box" x="1420" y="190" width="200" height="130" rx="10" style="stroke-dasharray:3 5"/>
+  <text class="b" x="1434" y="218">.env (secrets)</text>
+  <text class="t" x="1434" y="242">DATABASE_URL</text>
+  <text class="g" x="1434" y="260">→ lu par db.js</text>
+  <text class="t" x="1434" y="284">JWT_SECRET</text>
+  <text class="g" x="1434" y="302">→ login signe, middleware vérifie</text>
+
+  <!-- légende -->
+  <g transform="translate(30,1010)">
+    <rect x="0" y="0" width="1620" height="70" rx="8" fill="#fafafa" stroke="#ddd"/>
+    <text class="b" x="16" y="26">Légende</text>
+    <rect x="110" y="12" width="26" height="18" class="mw"/><text class="t" x="144" y="26">middleware</text>
+    <rect x="250" y="12" width="26" height="18" class="db"/><text class="t" x="284" y="26">base de données</text>
+    <rect x="430" y="12" width="26" height="18" class="box"/><text class="t" x="464" y="26">fichier de route</text>
+    <text class="ok" x="620" y="26">vert = réponse envoyée</text>
+    <text class="ko" x="800" y="26">rouge = erreur</text>
+    <path d="M960 21 L1010 21" stroke="#374151" stroke-width="2.5"/><text class="t" x="1020" y="26">existe déjà</text>
+    <path d="M1130 21 L1180 21" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="8 6"/><text class="t" x="1190" y="26">à faire</text>
+    <text class="g" x="16" y="55">req se remplit en chemin : req.body (par express.json) puis req.user (par le middleware). next() passe la main au fichier suivant. Sans next(), le fichier répond lui-même avec res.</text>
+  </g>
+</svg>

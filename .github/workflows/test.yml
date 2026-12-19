@@ -1,0 +1,41 @@
+name: cicd
+
+on:
+  push:
+    branches: 
+      - dev
+  pull_request:
+    branches: 
+      - main
+      - dev
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: 
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+      - working-directory: App/docker
+        run: docker compose up -d --build
+        env: 
+          POSTGRES_PASSWORD: motdepasse
+          JWT_SECRET: oui
+      - run: sleep 10
+
+      - working-directory: App/test
+        run: node --test api.test.js
+  semgrep: 
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v6
+      - run: semgrep scan --config auto --error 
