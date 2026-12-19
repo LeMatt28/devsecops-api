@@ -32,3 +32,10 @@ jobs:
 
       - working-directory: App/test
         run: node --test api.test.js
+  semgrep: 
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v6
+      - run: semgrep scan --config auto --error 
